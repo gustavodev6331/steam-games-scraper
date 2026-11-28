@@ -13,7 +13,10 @@ for app_id in app_ids:
 
 
 with open ('data/steam_games.csv', 'w', newline='' , encoding="utf-8") as file:
-    writer = csv.DictWriter(file, fieldnames=games[0].keys())
+    if games:
+        writer = csv.DictWriter(file, fieldnames=games[0].keys())
+        writer.writeheader()
+        writer.writerows(games)
 
-    writer.writeheader()
-    writer.writerows(games)
+    else:
+        "This app doesn't have any games"
