@@ -1,0 +1,34 @@
+import requests
+
+
+def get_game_data(app_id):
+    #get_info
+    url = "https://store.steampowered.com/api/appdetails"
+
+    params = {
+        "appids": app_id,
+        "cc": "us",
+        "l": "english"
+    }
+
+    response = requests.get(url, params=params, timeout=15)
+    response.raise_for_status()
+    data = response.json()
+
+    #organize information
+    game_data = data[str(app_id)]["data"]
+    price_data = game_data.get("price_overview")
+    price = price_data["final_formatted"] if price_data else "Free"
+    # print(game_data.keys())
+
+    game_info = {
+        "name": game_data["name"],
+        "app_id": app_id,
+        "price": price,
+        "release_date": game_data["release_date"]["date"],
+        "developer": game_data["developers"][0],
+        "genre": game_data["genres"][0]["description"],
+    }
+
+    return game_info
+
